@@ -3,88 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="GoldBot mobile trading dashboard demo">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon-192.png">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <title>GoldBot Dashboard</title>
+  <meta name="theme-color" content="#0b1220">
+  <title>GoldBot Multi-Broker Dashboard</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
   <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:#101827;color:#f8fafc;font-family:Arial,sans-serif}
-    main{max-width:620px;margin:auto;padding:24px 18px}
-    header{display:flex;align-items:center;gap:12px;margin:12px 0 28px}
-    .logo{width:48px;height:48px;border-radius:14px}
-    h1{font-size:25px;margin:0}
-    .sub{color:#aab7ca;font-size:13px;margin-top:5px}
-    .card{background:#1b293b;border:1px solid #34445a;border-radius:16px;padding:18px;margin:14px 0}
-    .label{color:#aab7ca;font-size:13px}
-    .value{font-size:24px;font-weight:bold;margin-top:8px}
-    .status{display:inline-block;background:#493b18;color:#f5d477;border-radius:20px;padding:7px 11px;font-size:12px}
-    button{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:bold;cursor:pointer}
-    .start{background:#e5b93f;color:#172033;flex:1}
-    .stop{background:#39495e;color:white;flex:1}
-    .actions{display:flex;gap:10px;margin-top:16px}
-    .note{color:#c3cede;font-size:13px;line-height:1.55}
-    .warning{border-left:4px solid #e5b93f}
-    footer{color:#8292a8;font-size:12px;text-align:center;margin:26px 0}
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#151f31;--panel2:#101a2b;--line:#29364b;--muted:#9aa8bc;--gold:#e7c56a;--green:#29d39a;--red:#d7798b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    main{max-width:760px;margin:auto;padding:22px 16px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 24px}
+    .brand{font-weight:850;font-size:27px;letter-spacing:.5px}.brand span{color:var(--gold)}.pill{border:1px solid #75643a;color:var(--gold);border-radius:24px;padding:8px 13px;font-size:12px;font-weight:700}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 18px;box-shadow:0 8px 24px #0002}
+    .status{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:9px}.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}
+    h1{font-size:27px;line-height:1.15;margin:14px 0 4px}h2{font-size:17px;margin:25px 0 12px;color:#c6d0df}
+    .sub{color:var(--muted);margin:0 0 18px}.actions{display:flex;gap:12px}.btn{border:0;border-radius:15px;padding:14px 16px;font-weight:750;font-size:15px;cursor:pointer;flex:1}
+    .start{background:var(--green);color:#06251b}.stop{background:#694452;color:#fff}.btn:disabled{opacity:.42;cursor:not-allowed}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px}.metric small{display:block;color:var(--muted);margin-bottom:8px}.metric strong{font-size:25px}
+    label{display:block;color:var(--muted);font-size:14px;margin:15px 0 7px}select,input{width:100%;padding:14px 13px;border:1px solid #34445c;border-radius:13px;background:var(--panel2);color:#f4f7fb;font-size:16px;outline:none}
+    select:focus,input:focus{border-color:var(--gold)}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{font-size:13px;color:var(--muted);background:#101a2b;border:1px solid var(--line);padding:13px;border-radius:13px;margin-top:16px}
+    .warning{color:#f3d48a}.section-title{font-size:15px;font-weight:750;letter-spacing:.3px;color:#bdc9d9;margin:24px 0 12px}
+    .footer{color:#718096;text-align:center;font-size:12px;margin-top:22px}
+    @media(max-width:430px){main{padding:18px 14px 34px}.card{padding:17px}.brand{font-size:24px}.row{grid-template-columns:1fr}.actions{gap:9px}.btn{padding:13px 10px}}
   </style>
 </head>
 <body>
 <main>
-  <header>
-    <img class="logo" src="./icon-192.png" alt="GoldBot icon">
-    <div><h1>GoldBot</h1><div class="sub">Mobile trading dashboard · Demo</div></div>
+  <header class="top">
+    <div class="brand">GOLD <span>BOT</span></div>
+    <div class="pill">MULTI-BROKER DEMO</div>
   </header>
 
   <section class="card">
-    <div class="label">Connection status</div>
-    <div class="value"><span class="status" id="status">Demo stopped</span></div>
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Not connected to MT5</span></div>
+    <h1>XAUUSD Auto Trader</h1>
+    <p class="sub">Multi-broker control panel prototype</p>
     <div class="actions">
-      <button class="start" id="start">Start demo</button>
-      <button class="stop" id="stop">Stop demo</button>
+      <button class="btn start" id="startBtn">Start bot (demo)</button>
+      <button class="btn stop" id="stopBtn" disabled>Stop bot</button>
     </div>
+    <div class="note warning">Demo controls only. This dashboard does not connect to a broker or place trades.</div>
   </section>
 
+  <div class="section-title">BROKER & ACCOUNT</div>
   <section class="card">
-    <div class="label">Trading symbol</div>
-    <div class="value">XAUUSD · Gold</div>
-    <p class="note">This screen is a visual dashboard prototype. It does not receive live market prices or send orders.</p>
+    <label for="broker">Select broker</label>
+    <select id="broker">
+      <option>PU Prime</option>
+      <option>Exness</option>
+      <option>IC Markets</option>
+      <option>Pepperstone</option>
+      <option>XM</option>
+      <option>FP Markets</option>
+      <option>Other MT5 broker</option>
+    </select>
+    <div class="row">
+      <div>
+        <label for="accountType">Account type</label>
+        <select id="accountType"><option>Demo</option><option>Live</option></select>
+      </div>
+      <div>
+        <label for="platform">Platform</label>
+        <select id="platform"><option>MetaTrader 5</option></select>
+      </div>
+    </div>
+    <div class="note">Broker selection is saved only in this browser on this device. It does not log in to the broker. Never enter your trading password into this dashboard.</div>
   </section>
 
+  <div class="section-title">ACCOUNT OVERVIEW</div>
+  <section class="grid">
+    <div class="metric"><small>Balance</small><strong>€0.00</strong></div>
+    <div class="metric"><small>Equity</small><strong>€0.00</strong></div>
+    <div class="metric"><small>Floating P/L</small><strong>€0.00</strong></div>
+    <div class="metric"><small>Open positions</small><strong>0</strong></div>
+  </section>
+
+  <div class="section-title">TRADING SETTINGS</div>
   <section class="card">
-    <div class="label">Demo settings</div>
-    <p class="note">Profit target concept: 20% of used margin per position<br>
-    Strategy concept: EMA crossover + RSI confirmation<br>
-    Risk control concept: stop-loss and one position per symbol</p>
+    <label for="takeProfit">Take-profit target (% of margin used per trade)</label>
+    <input id="takeProfit" type="number" min="0.1" max="100" step="0.1" value="20">
+    <label for="risk">Risk per trade (% of equity)</label>
+    <input id="risk" type="number" min="0.1" max="5" step="0.1" value="1">
+    <label for="symbol">Trading symbol</label>
+    <input id="symbol" type="text" value="XAUUSD" maxlength="20">
+    <div class="note">These settings are stored locally for display only. They are not sent to MT5. A 20% target is not guaranteed and automated trading can lose money.</div>
+    <button class="btn start" id="saveBtn" style="width:100%;margin-top:16px">Save dashboard settings</button>
+    <p id="savedMsg" class="status" aria-live="polite" style="margin:12px 0 0"></p>
   </section>
-
-  <section class="card warning">
-    <strong>Important safety notice</strong>
-    <p class="note">The Start/Stop buttons only change the demo status on this page. No Exness or MetaTrader account is connected, and no real trades are placed. Never enter broker passwords or API secrets on this static website.</p>
-  </section>
-
-  <footer>GoldBot Dashboard · Installable PWA prototype</footer>
+  <p class="footer">GoldBot prototype · No broker connection · No live trading</p>
 </main>
 <script>
-  const statusEl = document.getElementById('status');
-  document.getElementById('start').addEventListener('click', () => {
-    statusEl.textContent = 'Demo running';
-    statusEl.style.background = '#174a37';
-    statusEl.style.color = '#a7f3d0';
-  });
-  document.getElementById('stop').addEventListener('click', () => {
-    statusEl.textContent = 'Demo stopped';
-    statusEl.style.background = '#493b18';
-    statusEl.style.color = '#f5d477';
-  });
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(err => {
-        console.error('Service worker registration failed:', err);
-      });
-    });
-  }
+  const $ = id => document.getElementById(id);
+  const keys = ["broker","accountType","takeProfit","risk","symbol"];
+  function loadSettings(){ keys.forEach(k=>{const v=localStorage.getItem("goldbot_"+k);if(v!==null)$(k).value=v;}); }
+  function saveSettings(){ keys.forEach(k=>localStorage.setItem("goldbot_"+k,$(k).value)); $("savedMsg").textContent="Settings saved on this device."; }
+  loadSettings();
+  $("saveBtn").addEventListener("click",saveSettings);
+  $("startBtn").addEventListener("click",()=>{ $("statusText").textContent="Demo mode running (simulated)";$("statusDot").style.background="#29d39a";$("startBtn").disabled=true;$("stopBtn").disabled=false; });
+  $("stopBtn").addEventListener("click",()=>{ $("statusText").textContent="Stopped · Not connected to MT5";$("statusDot").style.background="#e7c56a";$("startBtn").disabled=false;$("stopBtn").disabled=true; });
+  if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
 </body>
 </html>
