@@ -1,18 +1,21 @@
-GOLDBOT MULTI-BROKER DASHBOARD UPDATE
+GOLDBOT MULTI-BROKER + MT5 CONNECTION SETTINGS UPDATE
 
-Files to upload to the ROOT of your existing GitHub Pages repository:
+Upload these files to the ROOT of your existing GitHub Pages repository:
 - index.html
 - manifest.webmanifest
 - sw.js
 - icon-192.png
 - icon-512.png
 
-IMPORTANT:
-This is a dashboard prototype only. Broker selection and settings are saved locally on the phone.
-It does NOT connect to PU Prime, Exness, MT5, or any broker and it does NOT place trades.
-The Start button only simulates demo mode. Do not enter broker passwords or OTPs.
-Keep a backup of your current website files before replacing them.
+Before replacing files, keep a backup of your current working version.
 
-After uploading, open your existing GoldBot website in Chrome and refresh it.
-If the old version remains, close the installed app, open the website in Chrome,
-clear that site's cached data if needed, then install/open it again.
+NEW:
+- Multi-broker selector
+- MT5 account number and broker server fields
+- Demo/Live environment selector
+- Saves only non-secret setup details locally on this device
+
+IMPORTANT:
+This remains a dashboard prototype. It does NOT connect to PU Prime, Exness, MT5, or any broker and it does NOT place trades.
+Never enter an MT5 password, investor password, OTP, recovery code, or API secret into this public website.
+The Start button only simulates demo mode. A real connection needs a secure backend and a Windows MT5 terminal/EA running on a computer or VPS.

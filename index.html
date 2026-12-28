@@ -68,6 +68,21 @@
     <div class="note">Broker selection is saved only in this browser on this device. It does not log in to the broker. Never enter your trading password into this dashboard.</div>
   </section>
 
+
+  <div class="section-title">MT5 CONNECTION SETTINGS</div>
+  <section class="card">
+    <div class="status"><span class="dot"></span><span id="connectionStatus">Not connected · Setup only</span></div>
+    <label for="mt5Account">MT5 account number (optional)</label>
+    <input id="mt5Account" type="text" inputmode="numeric" placeholder="Enter account number">
+    <label for="mt5Server">MT5 broker server</label>
+    <input id="mt5Server" type="text" placeholder="Example: broker server name">
+    <label for="connectionMode">Connection environment</label>
+    <select id="connectionMode"><option>Demo</option><option>Live</option></select>
+    <button class="btn start" id="saveConnectionBtn" style="width:100%;margin-top:16px">Save connection details</button>
+    <div class="note warning">This section only saves non-secret setup details on this device. It does not connect to MT5. Never enter your MT5 password, investor password, OTP or recovery codes here. A real connection requires a secure MT5-running Windows service or VPS and a protected backend.</div>
+    <p id="connectionSavedMsg" class="status" aria-live="polite" style="margin:12px 0 0"></p>
+  </section>
+
   <div class="section-title">ACCOUNT OVERVIEW</div>
   <section class="grid">
     <div class="metric"><small>Balance</small><strong>€0.00</strong></div>
@@ -92,11 +107,12 @@
 </main>
 <script>
   const $ = id => document.getElementById(id);
-  const keys = ["broker","accountType","takeProfit","risk","symbol"];
+  const keys = ["broker","accountType","takeProfit","risk","symbol","mt5Account","mt5Server","connectionMode"];
   function loadSettings(){ keys.forEach(k=>{const v=localStorage.getItem("goldbot_"+k);if(v!==null)$(k).value=v;}); }
   function saveSettings(){ keys.forEach(k=>localStorage.setItem("goldbot_"+k,$(k).value)); $("savedMsg").textContent="Settings saved on this device."; }
   loadSettings();
   $("saveBtn").addEventListener("click",saveSettings);
+  $("saveConnectionBtn").addEventListener("click",()=>{ ["mt5Account","mt5Server","connectionMode"].forEach(k=>localStorage.setItem("goldbot_"+k,$(k).value)); $("connectionSavedMsg").textContent="Non-secret setup details saved on this device. MT5 is still not connected."; });
   $("startBtn").addEventListener("click",()=>{ $("statusText").textContent="Demo mode running (simulated)";$("statusDot").style.background="#29d39a";$("startBtn").disabled=true;$("stopBtn").disabled=false; });
   $("stopBtn").addEventListener("click",()=>{ $("statusText").textContent="Stopped · Not connected to MT5";$("statusDot").style.background="#e7c56a";$("startBtn").disabled=false;$("stopBtn").disabled=true; });
   if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
