@@ -1,0 +1,10 @@
+{
+  "name": "Gold Bot Dashboard",
+  "short_name": "Gold Bot",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "Mobile dashboard prototype for an MT5 Gold trading robot.",
+  "icons": []
+}

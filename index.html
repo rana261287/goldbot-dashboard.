@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Gold Bot</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--muted:#91a0b7;--line:#26354b;--green:#32d296;--red:#ff6b75;--gold:#e7b957}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:520px;margin:auto;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 18px}
+.brand{font-size:21px;font-weight:750;letter-spacing:.2px}.brand span{color:var(--gold)}
+.pill{font-size:12px;border:1px solid #6b5730;color:#f1ca70;border-radius:20px;padding:6px 10px}
+h2{font-size:14px;color:var(--muted);font-weight:600;margin:22px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:12px}
+.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#e8ad4c}
+.big{font-size:27px;font-weight:750;margin:8px 0 3px}.sub{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.metric{font-size:21px;font-weight:700;margin-top:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+button{border:0;border-radius:12px;padding:14px;font-weight:700;font-size:15px;color:#07131a;background:var(--green)}
+button.stop{background:#ff858b;color:#2a090d}button:disabled{opacity:.35}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1727;color:white;font-size:16px}
+.note{font-size:12px;line-height:1.55;color:var(--muted)}
+.warn{border-color:#6b5730;background:#211d16;color:#f2d89e}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.row:last-child{border:0}
+footer{text-align:center;color:#718198;font-size:11px;padding:14px 0}
+</style>
+</head>
+<body><main>
+<header><div class="brand">GOLD <span>BOT</span></div><div class="pill">DEMO DASHBOARD</div></header>
+<section class="card">
+ <div class="status"><span class="dot" id="dot"></span><span id="status">Not connected to MT5</span></div>
+ <div class="big">XAUUSD Auto Trader</div><div class="sub">Exness MT5 control panel prototype</div>
+ <div class="actions"><button id="start">Start bot (demo)</button><button class="stop" id="stop" disabled>Stop bot</button></div>
+</section>
+<h2>ACCOUNT OVERVIEW</h2>
+<div class="grid">
+ <div class="card"><div class="sub">Balance</div><div class="metric" id="balance">€0.00</div></div>
+ <div class="card"><div class="sub">Equity</div><div class="metric" id="equity">€0.00</div></div>
+ <div class="card"><div class="sub">Floating P/L</div><div class="metric" id="pnl">€0.00</div></div>
+ <div class="card"><div class="sub">Open positions</div><div class="metric" id="positions">0</div></div>
+</div>
+<h2>TRADING SETTINGS</h2>
+<section class="card">
+ <label for="target">Take-profit target (% of margin used per trade)</label><input id="target" type="number" min="1" max="100" step="1" value="20">
+ <label for="risk">Risk per trade (% of equity)</label><input id="risk" type="number" min="0.1" max="5" step="0.1" value="1">
+ <label for="symbol">Trading symbol</label><input id="symbol" value="XAUUSD" readonly>
+ <p class="note">These settings are displayed locally in this prototype. They are not sent to Exness or MT5.</p>
+</section>
+<h2>CONNECTION</h2>
+<section class="card">
+ <div class="row"><span>Broker</span><strong>Exness (not connected)</strong></div>
+ <div class="row"><span>Trading server</span><strong>Requires MT5 VPS</strong></div>
+ <div class="row"><span>Robot</span><strong>EA required on Windows MT5</strong></div>
+</section>
+<section class="card warn">
+ <strong>Important — prototype only</strong>
+ <p class="note" style="color:#f2d89e;margin-bottom:0">The Start/Stop buttons only change this screen's demo status. This app does not place trades, access your account, or monitor live prices. Real remote trading needs a secure server/VPS running MT5 and a separately built authenticated connection. Never enter your Exness password or investor password into an unverified app.</p>
+</section>
+<footer>Gold Bot • Mobile dashboard preview</footer>
+</main>
+<script>
+const status=document.getElementById('status'),dot=document.getElementById('dot'),start=document.getElementById('start'),stop=document.getElementById('stop');
+start.onclick=()=>{status.textContent='Demo mode running — no live trades';dot.style.background='#32d296';start.disabled=true;stop.disabled=false};
+stop.onclick=()=>{status.textContent='Demo mode stopped — no live trades';dot.style.background='#e8ad4c';start.disabled=false;stop.disabled=true};
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
