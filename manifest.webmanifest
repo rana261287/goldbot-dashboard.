@@ -1,10 +1,32 @@
 {
-  "name": "Gold Bot Dashboard",
-  "short_name": "Gold Bot",
-  "start_url": "./index.html",
+  "id": "./",
+  "name": "GoldBot Dashboard",
+  "short_name": "GoldBot",
+  "description": "GoldBot mobile trading dashboard demo",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
+  "orientation": "portrait",
+  "background_color": "#101827",
   "theme_color": "#101827",
-  "description": "Mobile dashboard prototype for an MT5 Gold trading robot.",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
